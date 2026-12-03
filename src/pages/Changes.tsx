@@ -19,7 +19,7 @@ function TimingGroup({ title, items, muted = false }: { title: string; items: Di
                   3rd edition: {d.prevNotify?.within ?? 'not stated'}
                 </span>
                 <span aria-hidden className="text-ink-3">→</span>
-                <span className={`rounded-full px-2.5 py-0.5 font-semibold ${muted ? 'bg-bg text-ink ring-1 ring-line' : 'bg-[var(--urgent)] text-white'}`}>
+                <span className={`rounded-full px-2.5 py-0.5 font-semibold ${!muted || timingOf(d) === '24h' || timingOf(d) === 'immediate' ? 'bg-[var(--urgent)] text-white' : 'bg-bg text-ink ring-1 ring-line'}`}>
                   4th edition: {d.notify?.within ?? 'not stated'}
                 </span>
               </span>
