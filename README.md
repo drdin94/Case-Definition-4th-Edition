@@ -14,10 +14,11 @@ An interactive reading guide for doctors and nurses, built for phone, tablet and
 - Look up abbreviations in the glossary.
 - View the notification forms from the appendices.
 - Send feedback from the About page, through your own email app. Do not include patient details.
+- Choose an Auto, Light or Dark theme with the button at the top.
 
 ## Install it as an app
 
-After one visit with internet, the guide also works offline.
+Use the **Install** button at the top, or the steps below. After one visit with internet, the guide also works offline.
 
 | Device | How to install |
 |---|---|

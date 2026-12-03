@@ -57,6 +57,14 @@
   color-scheme: dark;
 }
 
+/* dark: classes follow the same Auto / Light / Dark choice as the colour variables above. */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]) *) { @slot; }
+  }
+  &:where([data-theme="dark"] *) { @slot; }
+}
+
 @theme {
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --color-bg: var(--bg);

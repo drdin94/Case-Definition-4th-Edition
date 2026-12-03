@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Send } from 'lucide-react';
+import InstallSteps from '../components/InstallSteps';
 
 // The guide has no server, so feedback goes out through the sender's own email app.
 const FEEDBACK_EMAIL = 'm.izzuddin@moh.gov.my';
@@ -56,17 +57,12 @@ export default function About() {
 
       <section aria-labelledby="install" className="rounded-3xl bg-surface p-6 ring-1 ring-line sm:p-8">
         <h2 id="install" className="text-2xl font-semibold tracking-tight">Install it as an app</h2>
-        <ul className="mt-4 space-y-3 leading-relaxed text-ink-2">
-          <li><strong className="font-semibold text-ink">Android (Chrome):</strong> open the menu (three dots), then choose Install app or Add to Home screen.</li>
-          <li><strong className="font-semibold text-ink">iPhone or iPad (Safari):</strong> tap Share, then Add to Home Screen.</li>
-          <li><strong className="font-semibold text-ink">Computer (Chrome or Edge):</strong> click the install icon in the address bar.</li>
-        </ul>
-        <p className="mt-4 text-sm leading-relaxed text-ink-3">After one visit with internet, the guide also opens without a connection. Open it online from time to time so that corrections reach your device.</p>
+        <InstallSteps />
       </section>
 
       <section aria-label="Created by" className="flex flex-col items-center border-t border-line pt-10 text-center">
         <img src={`${import.meta.env.BASE_URL}drdin94-logo.svg`} alt="drdin94 logo" className="h-32 w-32 dark:invert" />
-        <p className="mt-4 text-sm text-ink-3">Interactive document created by</p>
+        <p className="mt-4 text-sm text-ink-3">Digital Dictionary created by</p>
         <p className="mt-1 text-base leading-relaxed text-ink-2">
           <strong className="font-semibold text-ink">Dr. Muhammad Izzuddin bin Zulmat</strong>
           <br />Medical Officer

@@ -42,4 +42,8 @@ assert.match(titleFor('disease'), /^Disease not found/);
 assert.equal(seenWelcome.get(), false); // no storage here: must not throw
 seenWelcome.set();
 assert.equal(parseDiseaseId('%E0'), '%E0');
+const { nextTheme, savedTheme } = await import('../src/lib/theme.ts');
+assert.deepEqual(['auto', 'light', 'dark'].map(nextTheme), ['light', 'dark', 'auto']);
+assert.equal(savedTheme.get(), 'auto'); // no storage here: must not throw
+savedTheme.set('dark');
 console.log('sections tests ok');

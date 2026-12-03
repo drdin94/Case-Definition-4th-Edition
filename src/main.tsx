@@ -3,6 +3,11 @@ import { createRoot } from 'react-dom/client';
 import { MotionConfig } from 'motion/react';
 import './index.css';
 import App from './App';
+import { watchInstall } from './lib/install';
+import { applyTheme, savedTheme } from './lib/theme';
+
+watchInstall();
+applyTheme(savedTheme.get());
 
 // Offline copy and "install as app". Built site only: in development it would serve stale files.
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {

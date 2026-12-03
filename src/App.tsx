@@ -14,6 +14,7 @@ import Timing from './pages/Timing';
 import About from './pages/About';
 import SearchDialog from './components/SearchDialog';
 import OfflineNotice from './components/OfflineNotice';
+import HeaderActions from './components/HeaderActions';
 
 type Route =
   | { name: 'home' }
@@ -78,7 +79,7 @@ export default function App() {
   useEffect(() => {
     const bar = mobileNav.current;
     const item = bar?.querySelector<HTMLElement>('[aria-current]');
-    if (bar && item) bar.scrollLeft = item.offsetLeft - (bar.clientWidth - item.offsetWidth) / 2;
+    if (bar && item) bar.scrollLeft = item.offsetLeft - bar.offsetLeft - (bar.clientWidth - item.offsetWidth) / 2;
   }, [route, content, entered]);
 
   useEffect(() => {
@@ -134,7 +135,8 @@ export default function App() {
     <div className="min-h-dvh">
       {/* Sticky only when there is room: with very large text on a phone it would cover a third of the screen. */}
       <header className="glass relative top-0 z-40 border-b border-line min-[20em]:sticky">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+        {/* Phone: title and buttons, tabs below. Tablet: Search sits level with the tabs. Desktop: one row. */}
+        <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-2 gap-y-3 px-4 pb-2 pt-3 sm:px-6 lg:grid-cols-[auto_1fr_auto_auto] lg:py-3">
           <a
             href="#/"
             title="Back to the welcome screen"
@@ -146,7 +148,7 @@ export default function App() {
             className="focus-ring inline-flex min-h-11 min-w-0 flex-wrap items-center gap-x-1 text-sm font-semibold tracking-tight">
             Case Definitions <span className="text-ink-3 font-normal">4th Ed. 2026</span>
           </a>
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+          <nav className="hidden items-center justify-center gap-1 lg:flex" aria-label="Main">
             {navItems.map((n) => (
               <a
                 key={n.to}
@@ -163,23 +165,26 @@ export default function App() {
               </a>
             ))}
           </nav>
+          <div className="flex items-center gap-2 sm:col-span-2 sm:justify-self-end lg:col-span-1">
+            <HeaderActions />
+          </div>
           <button
             onClick={() => setSearchOpen(true)}
             aria-label="Search"
-            className="focus-ring flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border border-line bg-surface px-3 text-sm text-ink-3 transition hover:text-ink"
+            className="focus-ring flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border border-line bg-surface px-3 text-sm text-ink-3 transition hover:text-ink sm:col-start-3 sm:row-start-2 sm:justify-self-end lg:col-start-4 lg:row-start-1"
           >
             <Search size={15} aria-hidden />
-            <span className="hidden sm:inline">Search</span>
-            <kbd className="hidden rounded bg-bg px-1.5 text-xs sm:inline">{/Mac|iP/.test(navigator.userAgent) ? '⌘K' : 'Ctrl K'}</kbd>
+            <span className="max-sm:hidden lg:max-xl:hidden">Search</span>
+            <kbd className="hidden rounded bg-bg px-1.5 text-xs xl:inline">{/Mac|iP/.test(navigator.userAgent) ? '⌘K' : 'Ctrl K'}</kbd>
           </button>
+          <nav ref={mobileNav} className="col-span-3 -mx-4 flex min-w-0 gap-1 overflow-x-auto px-4 [scrollbar-width:none] sm:col-span-2 sm:col-start-1 sm:row-start-2 sm:-mx-1 sm:px-1 lg:hidden" aria-label="Main mobile">
+            {navItems.map((n) => (
+              <a key={n.to} href={n.to} aria-current={n.active ? 'page' : undefined} className={`focus-ring inline-flex min-h-11 shrink-0 items-center rounded-full px-3.5 text-sm ${n.active ? 'bg-ink text-bg' : 'text-ink-2'}`}>
+                {n.label}
+              </a>
+            ))}
+          </nav>
         </div>
-        <nav ref={mobileNav} className="flex gap-1 overflow-x-auto px-4 pb-2 [scrollbar-width:none] lg:hidden" aria-label="Main mobile">
-          {navItems.map((n) => (
-            <a key={n.to} href={n.to} aria-current={n.active ? 'page' : undefined} className={`focus-ring inline-flex min-h-11 shrink-0 items-center rounded-full px-3.5 text-sm ${n.active ? 'bg-ink text-bg' : 'text-ink-2'}`}>
-              {n.label}
-            </a>
-          ))}
-        </nav>
       </header>
 
       <AnimatePresence mode="wait">
