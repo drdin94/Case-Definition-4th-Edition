@@ -52,7 +52,7 @@ export type Content = {
   diseases: Disease[];
   removed: { name: string }[];
   glossary: Glossary[];
-  forms: { file: string; pdfPage: number; width: number; height: number }[];
+  forms: { file: string; pdf: string; pdfPage: number; width: number; height: number }[];
 };
 
 let cache: Promise<Content> | null = null;

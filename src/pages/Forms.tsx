@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { X, ZoomIn } from 'lucide-react';
+import { Download, X, ZoomIn } from 'lucide-react';
 import type { Content } from '../lib/content';
 import { useReturnFocus } from '../lib/useReturnFocus';
 
@@ -17,7 +17,7 @@ export default function Forms({ content }: { content: Content }) {
       <section className="pt-4">
         <h1 className="h-display text-4xl font-semibold sm:text-5xl">Notification forms</h1>
         <p className="mt-3 text-lg leading-relaxed text-ink-2">
-          These are images of the forms in the official PDF (4th edition, PDF pages 129 and 130). Tap a form to see it full size.
+          These are images of the forms in the official PDF (4th edition, PDF pages 129 and 130). Tap a form to see it full size, or download the form alone as a PDF for printing.
         </p>
       </section>
 
@@ -40,7 +40,12 @@ export default function Forms({ content }: { content: Content }) {
                 <ZoomIn size={16} aria-hidden />
               </span>
             </button>
-            <figcaption className="px-2 pb-1 pt-4 text-sm font-medium">{titles[i] ?? f.file}</figcaption>
+            <figcaption className="px-2 pb-1 pt-4">
+              <p className="text-sm font-medium">{titles[i] ?? f.file}</p>
+              <a href={src(f.pdf)} download aria-label={`Download PDF: ${titles[i] ?? f.file}`} className="focus-ring mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-accent-fill px-5 text-sm font-medium text-white transition hover:brightness-90">
+                <Download size={16} aria-hidden /> Download PDF
+              </a>
+            </figcaption>
           </motion.figure>
         ))}
       </div>

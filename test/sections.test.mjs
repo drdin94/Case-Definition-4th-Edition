@@ -35,6 +35,9 @@ for (const f of [...forms, ...diseases.flatMap((d) => d.figures)]) {
   const png = readFileSync(new URL(`../public/${f.file}`, import.meta.url));
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20), png[25]], [f.width, f.height, 3], f.file);
 }
+// Each notification form has its own downloadable PDF.
+assert.equal(forms.length, 2);
+for (const f of forms) assert.equal(readFileSync(new URL(`../public/${f.pdf}`, import.meta.url)).subarray(0, 5).toString(), '%PDF-', f.pdf);
 const { parseDiseaseId, titleFor } = await import('../src/lib/nav.ts');
 assert.equal(titleFor('home'), 'Case Definitions, 4th Edition');
 assert.equal(titleFor('disease', 'Zika'), 'Zika \u00b7 Case Definitions, 4th Edition');

@@ -12,7 +12,7 @@ An interactive reading guide for doctors and nurses, built for phone, tablet and
 - See what changed since the 3rd edition, including changed notification times.
 - Compare a disease's text with the 3rd edition sentence by sentence.
 - Look up abbreviations in the glossary.
-- View the notification forms from the appendices.
+- View the notification forms from the appendices and download each one as a PDF.
 - Send feedback from the About page, through your own email app. Do not include patient details.
 - Choose an Auto, Light or Dark theme with the button at the top.
 
