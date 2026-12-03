@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { nav, parseDiseaseId, titleFor } from './lib/nav';
+import { scrollMemory } from './lib/scroll';
 import { AnimatePresence, motion } from 'motion/react';
 import { BookOpen, Clock, FileImage, GitCompareArrows, Home as HomeIcon, Info, Search } from 'lucide-react';
 import { loadContent, type Content } from './lib/content';
@@ -36,6 +37,24 @@ function parse(hash: string): Route {
   return { name: 'home' };
 }
 
+const pageKey = (r: Route) => r.name + ('id' in r ? r.id : '');
+
+// Each history step gets an id, so Back and Forward can return to the same place on the page.
+const newId = () => `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+const stepId = () => (window.history.state as { step?: string } | null)?.step;
+const tagStep = (step: string) => window.history.replaceState({ ...window.history.state, step }, '');
+window.history.scrollRestoration = 'manual';
+const firstStep = stepId() ?? newId();
+tagStep(firstStep);
+const visit = scrollMemory(firstStep, newId);
+let pendingY: number | null = null; // applied once the new page is on screen
+
+const scrollNow = () => {
+  if (pendingY === null) return;
+  window.scrollTo({ top: pendingY, behavior: 'instant' as ScrollBehavior });
+  pendingY = null;
+};
+
 export function go(path: string) {
   window.location.hash = path;
 }
@@ -52,12 +71,15 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const onHash = () => {
+    const onHash = (e: HashChangeEvent) => {
       const next = parse(window.location.hash);
+      const step = visit(window.scrollY, stepId()); // the old page is still on screen here
+      tagStep(step.id);
+      pendingY = step.y;
+      if (pageKey(next) === pageKey(parse(new URL(e.oldURL).hash))) scrollNow(); // same page: nothing new will mount
       nav.moves++;
       setRoute(next);
       if (next.name !== 'home') setEntered(true); // browser Back from the welcome screen
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
@@ -69,9 +91,11 @@ export default function App() {
     document.title = titleFor(entered ? route.name : 'home', disease);
   }, [route, content, entered]);
 
-  // After a page change, move keyboard and screen reader focus to the new page.
+  // When the new page appears: set the scroll position, then move keyboard and screen reader focus to it.
   const focusPage = useCallback((el: HTMLElement | null) => {
-    if (el && nav.moves > 0) el.focus({ preventScroll: true });
+    if (!el) return;
+    scrollNow();
+    if (nav.moves > 0) el.focus({ preventScroll: true });
   }, []);
 
   // On phones the menu scrolls sideways, so bring the current page's item into view.
@@ -186,7 +210,7 @@ export default function App() {
         <motion.main
           ref={focusPage}
           tabIndex={-1}
-          key={route.name + ('id' in route ? route.id : '')}
+          key={pageKey(route)}
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, transition: { duration: 0.1 } }}

@@ -44,4 +44,12 @@ const { nextTheme, savedTheme } = await import('../src/lib/theme.ts');
 assert.deepEqual(['auto', 'light', 'dark'].map(nextTheme), ['light', 'dark', 'auto']);
 assert.equal(savedTheme.get(), 'auto'); // no storage here: must not throw
 savedTheme.set('dark');
+const { scrollMemory } = await import('../src/lib/scroll.ts');
+let n = 0;
+const visit = scrollMemory('home', () => `new${++n}`);
+const disease = visit(900, undefined); // scrolled down the list, then opened a disease
+assert.deepEqual(disease, { id: 'new1', y: 0 });
+assert.deepEqual(visit(300, 'home'), { id: 'home', y: 900 }); // Back
+assert.deepEqual(visit(950, 'new1'), { id: 'new1', y: 300 }); // Forward
+assert.equal(visit(0, 'from-before-reload').y, 0);
 console.log('sections tests ok');

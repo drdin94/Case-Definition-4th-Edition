@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import type { Content, Disease } from '../lib/content';
 import { SUMMARY } from '../lib/summary';
@@ -94,8 +94,12 @@ function Summary({ newOnes }: { newOnes: Disease[] }) {
 
 type Tab = 'summary' | 'new' | 'changed';
 
+// Kept while the tab is open, so coming back from a disease finds the same list at the same place.
+let lastTab: Tab = 'summary';
+
 export default function Changes({ content }: { content: Content }) {
-  const [tab, setTab] = useState<Tab>('summary');
+  const [tab, setTab] = useState<Tab>(lastTab);
+  useEffect(() => { lastTab = tab; }, [tab]);
   const { meta, diseases } = content;
 
   const groups = useMemo(() => {
