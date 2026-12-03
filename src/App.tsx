@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import { nav, parseDiseaseId, seenWelcome, titleFor } from './lib/nav';
+import { nav, parseDiseaseId, titleFor } from './lib/nav';
 import { AnimatePresence, motion } from 'motion/react';
 import { BookOpen, Clock, FileImage, GitCompareArrows, Home as HomeIcon, Info, Search } from 'lucide-react';
 import { loadContent, type Content } from './lib/content';
@@ -44,7 +44,7 @@ export default function App() {
   const [content, setContent] = useState<Content | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [route, setRoute] = useState<Route>(() => parse(window.location.hash));
-  const [entered, setEntered] = useState(() => window.location.hash !== '' || seenWelcome.get());
+  const [entered, setEntered] = useState(false); // every visit starts at the welcome screen, shared links too
   const [searchOpen, setSearchOpen] = useState(false);
 
   useEffect(() => {
@@ -97,12 +97,7 @@ export default function App() {
   if (!entered) {
     return (
       <Suspense fallback={<div className="min-h-dvh bg-black" />}>
-        <Welcome
-          onEnter={() => {
-            seenWelcome.set(); // welcome shows once per device, so returning staff go straight to the index
-            setEntered(true);
-          }}
-        />
+        <Welcome onEnter={() => setEntered(true)} />
       </Suspense>
     );
   }

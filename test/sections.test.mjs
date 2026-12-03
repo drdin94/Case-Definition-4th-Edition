@@ -35,12 +35,10 @@ for (const f of [...forms, ...diseases.flatMap((d) => d.figures)]) {
   const png = readFileSync(new URL(`../public/${f.file}`, import.meta.url));
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20), png[25]], [f.width, f.height, 3], f.file);
 }
-const { parseDiseaseId, titleFor, seenWelcome } = await import('../src/lib/nav.ts');
+const { parseDiseaseId, titleFor } = await import('../src/lib/nav.ts');
 assert.equal(titleFor('home'), 'Case Definitions, 4th Edition');
 assert.equal(titleFor('disease', 'Zika'), 'Zika \u00b7 Case Definitions, 4th Edition');
 assert.match(titleFor('disease'), /^Disease not found/);
-assert.equal(seenWelcome.get(), false); // no storage here: must not throw
-seenWelcome.set();
 assert.equal(parseDiseaseId('%E0'), '%E0');
 const { nextTheme, savedTheme } = await import('../src/lib/theme.ts');
 assert.deepEqual(['auto', 'light', 'dark'].map(nextTheme), ['light', 'dark', 'auto']);

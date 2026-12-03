@@ -17,9 +17,3 @@ export function titleFor(page: string, disease?: string) {
   const name = page === 'disease' ? (disease ?? 'Disease not found') : PAGES[page];
   return name ? `${name} · ${SITE}` : SITE;
 }
-
-// Private modes and locked-down browsers throw on storage; the guide must still open.
-export const seenWelcome = {
-  get() { try { return localStorage.getItem('entered') === '1'; } catch { return false; } },
-  set() { try { localStorage.setItem('entered', '1'); } catch { /* shows again next visit */ } },
-};
