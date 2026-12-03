@@ -5,6 +5,14 @@ import { SUMMARY } from '../lib/summary';
 import { StatusPill, TimingBadge } from '../components/ui';
 import { timingOf } from '../lib/content';
 
+// Same colours as the timing badges elsewhere: red for 24 hours, yellow for 7 days.
+function timingBadge(d: Disease, muted: boolean) {
+  const t = timingOf(d);
+  if (t === '24h' || t === 'immediate') return 'bg-[var(--urgent)] text-white';
+  if (t === '7d') return 'bg-[var(--soon)] text-[var(--on-soon)]';
+  return muted ? 'bg-bg text-ink ring-1 ring-line' : 'bg-[var(--urgent)] text-white';
+}
+
 function TimingGroup({ title, items, muted = false }: { title: string; items: Disease[]; muted?: boolean }) {
   return (
     <div className="mt-8">
@@ -19,7 +27,7 @@ function TimingGroup({ title, items, muted = false }: { title: string; items: Di
                   3rd edition: {d.prevNotify?.within ?? 'not stated'}
                 </span>
                 <span aria-hidden className="text-ink-3">→</span>
-                <span className={`rounded-full px-2.5 py-0.5 font-semibold ${!muted || timingOf(d) === '24h' || timingOf(d) === 'immediate' ? 'bg-[var(--urgent)] text-white' : 'bg-bg text-ink ring-1 ring-line'}`}>
+                <span className={`rounded-full px-2.5 py-0.5 font-semibold ${timingBadge(d, muted)}`}>
                   4th edition: {d.notify?.within ?? 'not stated'}
                 </span>
               </span>
